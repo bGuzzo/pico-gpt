@@ -1,0 +1,52 @@
+# Settings of 'pico-gpt tokenize', 'pretrain' and 'sft'. Chat settings are in chat_config.yaml.
+# Every key is required, and unknown or duplicate keys are refused.
+# Write small numbers as 0.001, not 1e-3: YAML reads 1e-3 as text.
+
+tokenizer:
+  vocab_size: 4096            # BPE target size, including 256 byte tokens and 5 special tokens
+
+model:                        # 15.7M parameters; vocab_size comes from the trained tokenizer
+  dim: 384
+  n_layers: 8
+  n_heads: 6
+  hidden: 1024                # SwiGLU hidden size
+  max_seq_len: 256            # context length, used by pretraining, fine-tuning, and chat
+
+pretrain:                     # always fp32
+  epochs: 4.0                 # passes over the training tokens; steps = epochs x train tokens / tokens per step
+  micro_batch_size: 64        # sized for a 16-core Graviton with 64 GB: about 7 GiB of RAM at this size
+  grad_accum_steps: 1         # 64 x 1 x 256 = 16,384 tokens per step, as before; one backward pass per step
+  warmup_steps: 200
+  lr_max: 0.001               # linear warmup to lr_max, then cosine decay to lr_min
+  lr_min: 0.0001
+  weight_decay: 0.1           # matrices only; norms are not decayed
+  grad_clip_norm: 1.0
+  eval_every: 500             # steps between validation-loss checks
+  eval_batches: 13            # 13 x 64 = 832 validation windows per check
+  sample_every: 1000          # steps between logged sample sentences
+  checkpoint_every: 500       # steps between resume states
+  seed: 0
+  sampling:                   # sample sentences logged during pretraining
+    temperature: 0.7
+    top_k: 40
+    top_p: 1.0
+    max_new_tokens: 40
+    seed: 0
+
+sft:
+  epochs: 2
+  batch_size: 32
+  learning_rate: 0.0002       # linear decay to 0, no warmup
+  weight_decay: 0.0
+  grad_clip_norm: 1.0
+  wiki_qa_count: 20000        # "What is X?" chats built from Simple Wikipedia
+  dolly_max_reply_tokens: 60
+  dolly_max_reply_sentences: 2
+  eval_question_count: 100    # random "What is X?" questions for the stop-rate check
+  seed: 1
+  eval_sampling:              # answers logged after fine-tuning
+    temperature: 0.5
+    top_k: 20
+    top_p: 1.0
+    max_new_tokens: 60
+    seed: 42

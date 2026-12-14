@@ -1,0 +1,9 @@
+# Default sampling settings of 'pico-gpt chat'. The command-line flags override each value.
+# Every key is required, and unknown or duplicate keys are refused.
+
+sampling:
+  temperature: 0.7            # 0 is greedy decoding
+  top_k: 40                   # 0 disables the top-k filter
+  top_p: 0.95                 # 1.0 disables the top-p (nucleus) filter
+  max_new_tokens: 60          # reply limit; the prompt gets max_seq_len - max_new_tokens tokens
+  seed: null                  # set an integer for repeatable replies; --seed cannot reset it to null
