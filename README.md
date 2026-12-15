@@ -62,14 +62,14 @@ The repo has one command, `pico-gpt`, with six subcommands:
 
 Pretraining: cross-entropy on Simple English Wikipedia sentences.
 
-![Pretraining loss](checkpoints/base/loss.png)
+![Pretraining loss](images/base_loss.png)
 
 *4 epochs, 12,454 steps, 204M tokens, 10.9 h of training. Validation loss
 8.39 to 2.61, or 1.17 bits per byte. Mean speed: 5,176 tokens/s.*
 
 Fine-tuning: cross-entropy on the assistant reply tokens.
 
-![Fine-tuning loss](checkpoints/sft/loss.png)
+![Fine-tuning loss](images/sft_loss.png)
 
 *2 epochs, 1,670 steps, 11.5M tokens, 34 min. Loss 3.14 to 1.42. The model
 stops after one sentence in 100 of 100 test questions.*
