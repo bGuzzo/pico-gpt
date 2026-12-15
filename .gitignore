@@ -5,6 +5,7 @@ AGENTS.md
 .DS_Store
 /data/
 checkpoints/
+/hf_repo/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

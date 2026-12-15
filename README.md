@@ -14,7 +14,7 @@ A 15.7M-parameter chat language model, trained from scratch on a CPU only.
 [![Python](https://img.shields.io/badge/Python-3776AB.svg?logo=python&logoColor=white)](https://www.python.org)
 [![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C.svg?logo=pytorch&logoColor=white)](https://pytorch.org)
 [![uv](https://img.shields.io/badge/uv-DE5FE9.svg?logo=uv&logoColor=white)](https://docs.astral.sh/uv/)
-[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E.svg?logo=huggingface&logoColor=black)](https://huggingface.co)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E.svg?logo=huggingface&logoColor=black)](https://huggingface.co/bguzzo2k/pico-gpt)
 [![AWS Graviton](https://img.shields.io/badge/AWS%20Graviton-FF9900.svg?logo=amazonwebservices&logoColor=white)](https://aws.amazon.com/ec2/graviton/)
 
 ---
@@ -44,6 +44,21 @@ sentence.
 Fine-tuning uses 26,745 chats from three sources: 20,000 "What is X?"
 questions built from Wikipedia, 2,260 everyday conversations, and 4,485
 short Dolly replies. The loss counts only the assistant reply tokens.
+
+### Pretrained Weights
+
+The chat model is on Hugging Face:
+[bguzzo2k/pico-gpt](https://huggingface.co/bguzzo2k/pico-gpt).
+That repo holds `model.safetensors`, `config.json`, and `tokenizer.json`.
+These files are all that `chat` needs.
+
+```bash
+# Put the weights in the default chat folder
+uv run hf download bguzzo2k/pico-gpt --local-dir checkpoints/sft
+
+# Ask one question
+uv run pico-gpt chat --prompt "What is the Moon?"
+```
 
 ### Entrypoints
 
@@ -110,6 +125,9 @@ cd pico-gpt
 # Install the environment. On Linux, uv installs the CPU-only torch wheel.
 uv sync
 
+# Download the chat model from Hugging Face (63 MB). Skip this to train only.
+uv run hf download bguzzo2k/pico-gpt --local-dir checkpoints/sft
+
 # Download Simple English Wikipedia and split it into sentences (about 2 min)
 uv run pico-gpt prepare
 
@@ -122,7 +140,7 @@ uv run pico-gpt pretrain
 # Fine-tune the chat model (about 35 min)
 uv run pico-gpt sft
 
-# Chat with the tracked checkpoint. No training is necessary.
+# Chat with the trained checkpoint. No training is necessary.
 uv run pico-gpt chat
 
 # One answer, greedy decoding

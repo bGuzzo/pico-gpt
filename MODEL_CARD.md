@@ -61,13 +61,17 @@ Each folder holds `model.safetensors`, `config.json`, `tokenizer.json`,
 
 ## Use
 
-The architecture is not in `transformers`. Load it with the code in the repo:
+The weights are on Hugging Face:
+[bguzzo2k/pico-gpt](https://huggingface.co/bguzzo2k/pico-gpt).
+The architecture is not in `transformers`. Load the weights with the code in
+the repo:
 
 ```bash
 git clone https://github.com/bGuzzo/pico-gpt.git
 cd pico-gpt
 uv sync
-uv run pico-gpt chat --checkpoint checkpoints/sft --prompt "What is the Moon?"
+uv run hf download bguzzo2k/pico-gpt --local-dir checkpoints/sft
+uv run pico-gpt chat --prompt "What is the Moon?"
 ```
 
 ## Limits
